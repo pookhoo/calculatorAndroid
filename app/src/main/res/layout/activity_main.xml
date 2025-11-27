@@ -9,7 +9,6 @@
     android:padding="16dp"
     tools:context=".MainActivity">
 
-    <!-- Область отображения -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -41,14 +40,12 @@
             android:autoSizeMaxTextSize="56sp" />
     </LinearLayout>
 
-    <!-- Разделительная линия -->
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@color/divider"
         android:layout_marginBottom="16dp" />
 
-    <!-- Кнопки калькулятора -->
     <GridLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -57,7 +54,6 @@
         android:alignmentMode="alignMargins"
         android:columnOrderPreserved="false">
 
-        <!-- Ряд 1: C, ⌫, %, ÷ -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnClear"
             style="@style/CalculatorButton.Function"
@@ -78,7 +74,6 @@
             style="@style/CalculatorButton.Operator"
             android:text="÷" />
 
-        <!-- Ряд 2: 7, 8, 9, × -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn7"
             style="@style/CalculatorButton"
@@ -99,7 +94,6 @@
             style="@style/CalculatorButton.Operator"
             android:text="×" />
 
-        <!-- Ряд 3: 4, 5, 6, - -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn4"
             style="@style/CalculatorButton"
@@ -120,7 +114,6 @@
             style="@style/CalculatorButton.Operator"
             android:text="-" />
 
-        <!-- Ряд 4: 1, 2, 3, + -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn1"
             style="@style/CalculatorButton"
@@ -141,7 +134,6 @@
             style="@style/CalculatorButton.Operator"
             android:text="+" />
 
-        <!-- Ряд 5: +/-, 0, ., = -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPlusMinus"
             style="@style/CalculatorButton"

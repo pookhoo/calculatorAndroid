@@ -24,7 +24,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         resultTextView = findViewById(R.id.resultTextView);
         operationTextView = findViewById(R.id.operationTextView);
 
-        // Инициализация кнопок цифр
         int[] numberButtonIds = {
                 R.id.btn0, R.id.btn1, R.id.btn2, R.id.btn3, R.id.btn4,
                 R.id.btn5, R.id.btn6, R.id.btn7, R.id.btn8, R.id.btn9
@@ -34,7 +33,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             findViewById(id).setOnClickListener(this);
         }
 
-        // Инициализация кнопок операций
         int[] operatorButtonIds = {
                 R.id.btnAdd, R.id.btnSubtract, R.id.btnMultiply, R.id.btnDivide,
                 R.id.btnEquals, R.id.btnClear, R.id.btnDelete, R.id.btnDot,
@@ -69,7 +67,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         } else if (id == R.id.btnEquals) {
             calculate();
         } else {
-            // Нажата цифра
             appendNumber(buttonText);
         }
     }
@@ -79,7 +76,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             currentNumber = number;
             isNewOperation = false;
         } else {
-            // Ограничение на количество цифр
             if (currentNumber.length() < 15) {
                 currentNumber += number;
             }
@@ -192,11 +188,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         if (!currentNumber.isEmpty()) {
             double number = Double.parseDouble(currentNumber);
             if (!firstOperand.isEmpty()) {
-                // Процент от первого операнда
                 double first = Double.parseDouble(firstOperand);
                 number = first * (number / 100);
             } else {
-                // Просто деление на 100
                 number = number / 100;
             }
             currentNumber = formatResult(number);
@@ -216,9 +210,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         if (result == (long) result) {
             return String.valueOf((long) result);
         } else {
-            // Ограничиваем количество знаков после запятой
             String formatted = String.format("%.10f", result);
-            // Убираем лишние нули в конце
             formatted = formatted.replaceAll("0+$", "").replaceAll("\\.$", "");
             return formatted;
         }
@@ -228,13 +220,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         if (number.isEmpty()) return "0";
 
         try {
-            // Проверяем, есть ли десятичная точка
             if (number.contains(".")) {
                 String[] parts = number.split("\\.");
                 String integerPart = parts[0];
                 String decimalPart = parts.length > 1 ? parts[1] : "";
 
-                // Форматируем целую часть с разделителями тысяч
                 boolean isNegative = integerPart.startsWith("-");
                 if (isNegative) {
                     integerPart = integerPart.substring(1);
